@@ -1,0 +1,41 @@
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  SITE_VISIT
+  NEGOTIATION
+  BOOKED
+  LOST
+}
+
+enum LeadSource {
+  WEBSITE
+  FACEBOOK
+  INSTAGRAM
+  GOOGLE
+  REFERRAL
+  WALK_IN
+  PHONE_CALL
+  OTHER
+}
+
+model Lead {
+  id                    Int                 @id @default(autoincrement())
+  project_id            Int
+  assigned_to           BigInt?
+  customer_name         String
+  email                 String?
+  phone                 String
+  budget                Decimal?            @db.Decimal(15, 2)
+  lead_source           LeadSource
+  interested_unit_type  UnitType
+  status                LeadStatus          @default(NEW)
+  notes                 String?             @db.Text
+  is_deleted            Boolean             @default(false)
+  created_at            DateTime            @default(now())
+  updated_at            DateTime            @updatedAt
+  project               Project             @relation(fields: [project_id], references: [id])
+  assignedTo            User?               @relation(fields: [assigned_to], references: [id])
+  @@map("leads")
+}

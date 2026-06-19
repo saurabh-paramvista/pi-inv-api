@@ -1,0 +1,19 @@
+
+model Customers {
+  id            BigInt   @id @default(autoincrement())
+  first_name    String
+  last_name     String
+  email         String   @unique
+  phone         String?
+  pan_number    String? @unique
+  aadhar_number String? @unique
+  address       String?
+  city          String?
+  state         String?
+  country       String?
+  is_deleted    Boolean  @default(false)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  @@map("customers")
+
+}

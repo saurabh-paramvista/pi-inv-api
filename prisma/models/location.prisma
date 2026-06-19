@@ -1,0 +1,13 @@
+model Location {
+  id           BigInt   @id @default(autoincrement())
+  location_name     String
+  city_id       BigInt
+  city          City     @relation(fields: [city_id], references: [id])
+  status        Status   @default(ACTIVE)
+  is_deleted    Boolean  @default(false)
+  slug          String   @unique
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  project       Project[]
+  @@map("locations")
+}

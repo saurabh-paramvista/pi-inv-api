@@ -1,0 +1,12 @@
+model ProjectCategory {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  status      Status   @default(ACTIVE)
+  is_deleted  Boolean  @default(false)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  projects Project[]
+  
+  @@map("project_categories")
+}

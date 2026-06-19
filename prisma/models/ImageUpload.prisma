@@ -1,0 +1,15 @@
+model ImageUpload {
+  id             Int      @id @default(autoincrement())
+
+  resource_type  String   @db.VarChar(100)
+  resource_id    Int
+
+  original_path  String?  @db.Text
+
+  variants        Json    @default("{}")
+  metadata         Json   @default("{}")
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  @@map("image_uploads")
+}

@@ -1,0 +1,22 @@
+enum MediaType {
+  IMAGE
+  VIDEO
+  LAYOUT_IMAGE
+  BROCHURE
+}
+
+model ProjectMedia {
+  id          Int        @id @default(autoincrement())
+  project_id  Int
+
+  media_type  MediaType
+  title       String?
+  file_url    String     @db.Text
+  sort_order  Int?       @default(0)
+  is_deleted  Boolean    @default(false)
+  created_at  DateTime   @default(now())
+
+  project      Project    @relation(fields: [project_id], references: [id])
+
+  @@map("project_media")
+}

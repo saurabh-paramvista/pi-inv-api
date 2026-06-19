@@ -1,0 +1,62 @@
+enum UnitStatus {
+  AVAILABLE
+  BOOKED
+  PROVISIONAL
+  REGISTERED
+  SOLD
+  HOLD
+}
+enum Facing {
+  EAST
+  WEST
+  NORTH
+  SOUTH
+}
+
+enum UnitType {
+  BHK_1
+  BHK_2
+  BHK_3
+  BHK_4
+  RK_1
+  CORNER_UNIT
+  COMMERCIAL_UNIT
+  SEMI_RESIDENTIAL
+  WEST_CORNER
+  EAST_CORNER
+}
+
+model Unit {
+  id             Int         @id @default(autoincrement())
+  project_id     Int
+
+  unit_number    String
+  unit_type      UnitType
+  tower          String?
+
+  floor_no       Int?
+  area           Decimal?    @db.Decimal(10, 2)
+  area_unit      String?
+
+  price          Decimal?    @db.Decimal(15, 2)
+
+  bedrooms       Int?
+  bathrooms      Int?
+
+  facing         Facing[]
+
+  parking_count  Int?
+
+  status         UnitStatus  @default(AVAILABLE)
+
+  metadata       Json?
+
+  is_deleted     Boolean     @default(false)
+
+  created_at     DateTime    @default(now())
+  updated_at     DateTime    @updatedAt
+
+  project        Project    @relation(fields: [project_id], references: [id])
+
+  @@map("units")
+}

@@ -1,0 +1,19 @@
+model Builder {
+  id              Int      @id @default(autoincrement())
+  name            String
+  slug            String   @unique
+  email           String   @unique
+  phone           String   @unique
+  website         String?
+  contact_person  String?
+  description     String?  @db.Text
+  rera_number     String?  @unique
+  is_featured     Boolean  @default(false)
+  status          Status   @default(ACTIVE)
+  is_deleted      Boolean  @default(false)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+  projects Project[]
+  
+  @@map("builders")
+}

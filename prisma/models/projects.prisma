@@ -1,0 +1,46 @@
+enum ProjectStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  SOLD_OUT
+}
+
+model Project {
+id                  Int               @id @default(autoincrement())
+builder_id          Int
+project_category_id Int
+created_by          BigInt
+
+name                String
+slug                String            @unique
+description         String?           @db.Text
+
+city_id             BigInt
+location_id         BigInt
+address             String            @db.Text
+
+latitude            Decimal?          @db.Decimal(10, 8)
+longitude           Decimal?          @db.Decimal(11, 8)
+
+project_area        Decimal           @db.Decimal(10, 2)
+launch_date         DateTime?         @db.Date
+possession_date     DateTime?         @db.Date
+starting_price      Decimal?          @db.Decimal(15, 2)
+
+status              ProjectStatus     @default(UPCOMING)
+is_featured         Boolean           @default(false)
+
+is_deleted          Boolean           @default(false)
+created_at          DateTime          @default(now())
+updated_at          DateTime          @updatedAt
+
+builder             Builder           @relation(fields: [builder_id], references: [id])
+projectCategory     ProjectCategory   @relation(fields: [project_category_id], references: [id])
+createdBy           User              @relation(fields: [created_by], references: [id])
+city                City              @relation(fields: [city_id], references: [id])
+location            Location          @relation(fields: [location_id], references: [id])
+project_media       ProjectMedia[]
+unit                Unit[]
+lead                Lead[]
+@@map("projects")
+}
