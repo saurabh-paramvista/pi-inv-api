@@ -37,5 +37,6 @@ model Lead {
   updated_at            DateTime            @updatedAt
   project               Project             @relation(fields: [project_id], references: [id])
   assignedTo            User?               @relation(fields: [assigned_to], references: [id])
+  site_visit            SiteVisit[]
   @@map("leads")
 }

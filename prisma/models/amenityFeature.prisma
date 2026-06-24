@@ -1,0 +1,13 @@
+model AmenityFeature {
+  id          Int       @id @default(autoincrement())
+  amenity_id  Int
+  name        String
+  is_deleted  Boolean   @default(false)
+
+  amenity     Amenity   @relation(fields: [amenity_id], references: [id], onDelete: Cascade)
+  project_features ProjectAmenityFeature[]
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  @@map("amenity_features")
+}

@@ -1,0 +1,15 @@
+model Amenity {
+  id           Int                @id @default(autoincrement())
+  category_id  Int
+  name         String
+  icon_class   String?
+  is_deleted   Boolean            @default(false)
+
+  category     AmenityCategory    @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  features     AmenityFeature[]
+
+  created_at   DateTime           @default(now())
+  updated_at   DateTime           @updatedAt
+  project_amenities ProjectAmenity[]
+  @@map("amenities")
+}

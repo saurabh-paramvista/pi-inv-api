@@ -42,5 +42,7 @@ location            Location          @relation(fields: [location_id], reference
 project_media       ProjectMedia[]
 unit                Unit[]
 lead                Lead[]
+site_visit          SiteVisit[]
+project_amenity     ProjectAmenity[]
 @@map("projects")
 }

@@ -13,6 +13,9 @@ import { ProjectModule } from './project/project.module';
 import { UnitModule } from './unit/unit.module';
 import { ProjectMediaModule } from './project-media/project-media.module';
 import { LeadModule } from './lead/lead.module';
+import { SiteVisitModule } from './site-visit/site-visit.module';
+import { AmenitiesModule } from './amenities/amenities.module';
+import { ProjectAmenitiesModule } from './project-amenities/project-amenities.module';
 import * as dotenv from 'dotenv';
 dotenv.config();
 
@@ -21,7 +24,7 @@ dotenv.config();
      ConfigModule.forRoot({
       isGlobal: true, 
     }),
-    PrismaModule, UserModule, AuthModule, CustomerModule, MasterTableModule, ProjectCategoriesModule, BuilderModule, ProjectModule, UnitModule, ProjectMediaModule, LeadModule],
+    PrismaModule, UserModule, AuthModule, CustomerModule, MasterTableModule, ProjectCategoriesModule, BuilderModule, ProjectModule, UnitModule, ProjectMediaModule, LeadModule, SiteVisitModule, AmenitiesModule, ProjectAmenitiesModule],
   controllers: [AppController],
   providers: [AppService],
 })

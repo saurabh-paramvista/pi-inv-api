@@ -1,0 +1,35 @@
+enum VisitStatus {
+  SCHEDULED
+  RESCHEDULED
+  CONFIRMED
+  VISITED
+  CANCELLED
+  NOT_VISITED
+}
+
+enum TimeSlot {
+  AM_9_12
+  PM_12_3
+  PM_3_6
+  PM_6_9
+}
+
+model SiteVisit {
+  id          Int   @id @default(autoincrement())
+  lead_id     Int
+  project_id  Int
+  visit_date  DateTime
+  time_slot   TimeSlot @default(AM_9_12)
+  status      VisitStatus @default(SCHEDULED)
+  remarks     String?
+  created_by  BigInt
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  is_deleted  Boolean  @default(false)
+
+  lead         Lead     @relation(fields: [lead_id], references: [id])
+  project      Project  @relation(fields: [project_id], references: [id])
+  createdBy    User     @relation(fields: [created_by], references: [id])
+
+  @@map("site_visits")
+}

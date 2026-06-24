@@ -16,5 +16,6 @@ model User {
   updated_at     DateTime @updatedAt
   projects       Project[]
   lead           Lead[]
+  site_visit     SiteVisit[]
   @@map("users")
 }

@@ -1,0 +1,24 @@
+enum AmenityPrice {
+  FREE
+  PAID
+}
+
+model ProjectAmenity {
+  id            Int       @id @default(autoincrement())
+
+  project_id    Int
+  amenity_id    Int
+
+  price         AmenityPrice @default(FREE)
+  available     Boolean      @default(true)
+
+  project        Project     @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  amenity        Amenity     @relation(fields: [amenity_id], references: [id], onDelete: Cascade)
+
+  features       ProjectAmenityFeature[]
+
+  created_at     DateTime    @default(now())
+  updated_at     DateTime    @updatedAt
+
+  @@map("project_amenities")
+}

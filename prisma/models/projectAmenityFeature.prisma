@@ -1,0 +1,15 @@
+model ProjectAmenityFeature {
+  id                    Int               @id @default(autoincrement())
+
+  project_amenity_id  Int
+  amenity_feature_id    Int
+
+  project_amenity     ProjectAmenity  @relation(fields: [project_amenity_id], references: [id], onDelete: Cascade)
+
+  amenity_feature     AmenityFeature  @relation(fields: [amenity_feature_id],references: [id],onDelete: Cascade)
+
+  created_at            DateTime          @default(now())
+  updated_at            DateTime          @updatedAt
+
+  @@map("project_amenity_features")
+}

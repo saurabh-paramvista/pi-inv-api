@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { User } from '@prisma/client';
@@ -75,11 +75,50 @@ export class ProjectService {
       throw new NotFoundException('Location not found');
     }
 
+    const launchDate = createProjectDto.launch_date
+      ? new Date(createProjectDto.launch_date)
+      : undefined;
+
+    const possessionDate = createProjectDto.possession_date
+      ? new Date(createProjectDto.possession_date)
+      : undefined;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (launchDate) {
+      launchDate.setHours(0, 0, 0, 0);
+
+      if (launchDate < today) {
+        throw new BadRequestException(
+          'Launch date cannot be in the past.',
+        );
+      }
+    }
+
+    if (possessionDate) {
+      possessionDate.setHours(0, 0, 0, 0);
+
+      if (possessionDate < today) {
+        throw new BadRequestException(
+          'Possession date cannot be in the past.',
+        );
+      }
+    }
+
+    if (launchDate && possessionDate && possessionDate < launchDate) {
+      throw new BadRequestException(
+        'Possession date cannot be earlier than launch date.',
+      );
+    }
+
     const slug = generateSlug(createProjectDto.name);
 
     const project = await this.prisma.project.create({
       data: {
         ...createProjectDto,
+        launch_date: launchDate,
+        possession_date: possessionDate,
         slug,
         city_id: Number(city.id),
         location_id: Number(location.id),
@@ -121,6 +160,7 @@ export class ProjectService {
           projectCategory: true,
           city: true,
           location: true,
+          project_amenity:true,
           unit: {
             where: {
               is_deleted: false,
@@ -168,8 +208,6 @@ export class ProjectService {
   }
 
 
-
-
   async findOne(id: number) {
     const project = await this.prisma.project.findFirst({
       where: {
@@ -181,6 +219,7 @@ export class ProjectService {
         projectCategory: true,
         city: true,
         location: true,
+        project_amenity:true,
         unit: {
           where: {
             is_deleted: false,
@@ -289,6 +328,44 @@ export class ProjectService {
       }
     }
 
+    // Date validation
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const launchDate = updateProjectDto.launch_date
+      ? new Date(updateProjectDto.launch_date)
+      : existingProject.launch_date;
+
+    const possessionDate = updateProjectDto.possession_date
+      ? new Date(updateProjectDto.possession_date)
+      : existingProject.possession_date;
+
+    if (launchDate) {
+      launchDate.setHours(0, 0, 0, 0);
+
+      if (launchDate < today) {
+        throw new BadRequestException(
+          'Launch date cannot be in the past.',
+        );
+      }
+    }
+
+    if (possessionDate) {
+      possessionDate.setHours(0, 0, 0, 0);
+
+      if (possessionDate < today) {
+        throw new BadRequestException(
+          'Possession date cannot be in the past.',
+        );
+      }
+    }
+
+    if (launchDate && possessionDate && possessionDate < launchDate) {
+      throw new BadRequestException(
+        'Possession date cannot be earlier than launch date.',
+      );
+    }
+
     const slug = updateProjectDto.name
       ? generateSlug(updateProjectDto.name)
       : existingProject.slug;
@@ -299,6 +376,8 @@ export class ProjectService {
       },
       data: {
         ...updateProjectDto,
+        launch_date: launchDate,
+        possession_date: possessionDate,
         slug,
       },
       include: {
